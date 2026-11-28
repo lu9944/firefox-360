@@ -3809,6 +3809,7 @@ pref("browser.privatebrowsing.resetPBM.showConfirmationDialog", true);
 // replaces all open windows with a fresh one, is registered as a navbar
 // widget. Read once at startup, so a change only takes effect on restart.
 pref("browser.fireButton.enabled", false);
+pref("browser.proxy_switcher.enabled", true);
 
 // Which flow the fire button starts. "panel" shows the confirmation panel;
 // "direct" skips it and opens the clear browsing data dialog straight away.

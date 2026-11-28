@@ -2170,6 +2170,11 @@ toolbarbutton[itemtype="showinactivebutton"] {
   min-width: 280px;
 }
 
+#PanelUI-proxySwitcher-status {
+  color: var(--text-color-deemphasized);
+  margin: var(--space-small) var(--space-large);
+}
+
 #PanelUI-panic-timeframe {
   padding: var(--space-large);
   border-bottom: var(--border-width) solid var(--panel-separator-color);

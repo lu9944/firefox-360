@@ -1,0 +1,13 @@
+Source: ${PKG_NAME}
+Maintainer: Aster Project <aster@localhost>
+Priority: optional
+Section: web
+Build-Depends: debhelper (>= 9)
+
+Package: ${PKG_NAME}
+Architecture: ${ARCH_NAME}
+Depends: ${DEPENDS}
+Description: ${DESCRIPTION}
+ Aster is a standalone browser based on the Firefox source tree.
+ It uses its own application ID, profile directory and desktop entry,
+ so it can be installed alongside the system Firefox.

@@ -12,6 +12,9 @@ browser.jar:
    content/browser/preferences/dialogs/colors.js
    content/browser/preferences/dialogs/connection.xhtml
    content/browser/preferences/dialogs/connection.js
+   content/browser/preferences/dialogs/proxySwitcher.xhtml
+   content/browser/preferences/dialogs/proxySwitcher.js
+   content/browser/preferences/dialogs/proxySwitcher.css
    content/browser/preferences/dialogs/dohExceptions.xhtml
    content/browser/preferences/dialogs/dohExceptions.js
    content/browser/preferences/dialogs/fonts.xhtml

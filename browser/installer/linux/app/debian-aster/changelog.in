@@ -1,0 +1,5 @@
+${PKG_NAME} (${PKG_VERSION}) UNRELEASED; urgency=medium
+
+  * Aster build.
+
+ -- Aster Project <aster@localhost>  ${CHANGELOG_DATE}

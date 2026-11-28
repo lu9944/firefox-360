@@ -1,0 +1,22 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Aster
+GenericName=Web Browser
+Comment=Browse the World Wide Web
+Exec=aster %u
+Terminal=false
+Icon=aster
+StartupWMClass=aster
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;image/gif;image/jpeg;image/png;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;x-scheme-handler/mailto;
+StartupNotify=true
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=aster --new-window %u
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=aster --private-window %u

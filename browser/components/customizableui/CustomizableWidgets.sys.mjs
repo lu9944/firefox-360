@@ -15,6 +15,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
   NimbusFeatures: "resource://nimbus/ExperimentAPI.sys.mjs",
   PanelMultiView:
     "moz-src:///browser/components/customizableui/PanelMultiView.sys.mjs",
+  ProxySwitcher: "moz-src:///browser/modules/ProxySwitcher.sys.mjs",
   RecentlyClosedTabsAndWindowsMenuUtils:
     "moz-src:///browser/components/sessionstore/RecentlyClosedTabsAndWindowsMenuUtils.sys.mjs",
   Sanitizer: "resource:///modules/Sanitizer.sys.mjs",
@@ -1123,6 +1124,165 @@ if (Services.prefs.getBoolPref("browser.toolbars.tab-groups.enabled", false)) {
     l10nId: "toolbar-button-tab-groups",
   });
 }
+
+CustomizableWidgets.push({
+  id: "proxy-switcher-button",
+  type: "view",
+  viewId: "PanelUI-proxySwitcher",
+  l10nId: "toolbar-button-proxy-switcher",
+  defaultArea: "nav-bar",
+  _introducedByPref: "browser.proxy_switcher.enabled",
+
+  onViewShowing(event) {
+    const panelview = event.target;
+    this.populate(panelview);
+    panelview.addEventListener("command", this);
+  },
+
+  onViewHiding(event) {
+    event.target.removeEventListener("command", this);
+  },
+
+  handleEvent(event) {
+    if (event.type !== "command") {
+      return;
+    }
+    const target = event.target;
+    const panelview = target.closest("panelview");
+    if (!panelview || panelview.id !== "PanelUI-proxySwitcher") {
+      return;
+    }
+    const doc = panelview.ownerDocument;
+    if (target.id === "PanelUI-proxySwitcher-manage") {
+      const win = doc.defaultView;
+      win.PanelUI.hide();
+      win.openPreferences("connectionSecurity");
+      return;
+    }
+    if (target.id === "proxy-switcher-mode-system") {
+      this.switchTo(panelview, () => lazy.ProxySwitcher.selectMode("system"));
+    } else if (target.id === "proxy-switcher-mode-direct") {
+      this.switchTo(panelview, () => lazy.ProxySwitcher.selectMode("direct"));
+    } else {
+      const presetId = target.getAttribute("data-preset-id");
+      if (presetId) {
+        this.switchTo(panelview, () =>
+          lazy.ProxySwitcher.selectPreset(presetId)
+        );
+      }
+    }
+  },
+
+  populate(panelview) {
+    const doc = panelview.ownerDocument;
+    const list = doc.getElementById("PanelUI-proxySwitcher-list");
+    list.textContent = "";
+
+    let settings;
+    let effective;
+    try {
+      settings = lazy.ProxySwitcher.getSettings();
+      effective = lazy.ProxySwitcher.getEffectiveSelection();
+    } catch (ex) {
+      this.showStatus(panelview, "proxy-switcher-reason-generic");
+      return;
+    }
+
+    const addMode = (id, l10nId, checked) => {
+      list.append(this.createItem(doc, { id, l10nId, checked }));
+    };
+    addMode(
+      "proxy-switcher-mode-system",
+      "proxy-switcher-system",
+      effective.mode === "system"
+    );
+    addMode(
+      "proxy-switcher-mode-direct",
+      "proxy-switcher-direct",
+      effective.mode === "direct"
+    );
+    if (effective.mode === "custom") {
+      const item = this.createItem(doc, {
+        id: "proxy-switcher-mode-custom",
+        l10nId: "proxy-switcher-custom",
+        checked: true,
+      });
+      item.setAttribute("disabled", "true");
+      list.append(item);
+    }
+
+    if (settings.presets.length) {
+      list.append(doc.createXULElement("toolbarseparator"));
+    }
+    for (const preset of settings.presets) {
+      const item = this.createItem(doc, {
+        id: `proxy-switcher-preset-${preset.id}`,
+        label:
+          preset.name ||
+          lazy.ProxySwitcher.formatAddress(preset.host, preset.port),
+        checked:
+          effective.mode === "preset" && effective.presetId === preset.id,
+      });
+      item.setAttribute("data-preset-id", preset.id);
+      list.append(item);
+    }
+
+    doc.getElementById("PanelUI-proxySwitcher-status").hidden = true;
+  },
+
+  createItem(doc, { id, l10nId, label, checked }) {
+    const item = doc.createXULElement("toolbarbutton");
+    item.id = id;
+    item.className = "subviewbutton";
+    item.setAttribute("closemenu", "none");
+    item.setAttribute("role", "menuitemradio");
+    item.setAttribute("aria-checked", checked ? "true" : "false");
+    if (l10nId) {
+      item.setAttribute("data-l10n-id", l10nId);
+    } else {
+      item.setAttribute("label", label);
+    }
+    if (checked) {
+      item.setAttribute("checked", "true");
+      item.setAttribute("image", "chrome://global/skin/icons/check.svg");
+    }
+    return item;
+  },
+
+  async switchTo(panelview, action) {
+    const doc = panelview.ownerDocument;
+    const status = doc.getElementById("PanelUI-proxySwitcher-status");
+    doc.l10n.setAttributes(status, "proxy-switcher-detecting");
+    status.hidden = false;
+    try {
+      await action();
+      this.populate(panelview);
+    } catch (ex) {
+      if (ex?.code === "canceled") {
+        return;
+      }
+      const reasonId =
+        {
+          "detect-failed": "proxy-switcher-reason-detect-failed",
+          locked: "proxy-switcher-reason-locked",
+          timeout: "proxy-switcher-reason-timeout",
+          refused: "proxy-switcher-reason-refused",
+        }[ex?.code] || "proxy-switcher-reason-generic";
+      const reason = await doc.l10n.formatValue(reasonId);
+      doc.l10n.setAttributes(status, "proxy-switcher-switch-failed", {
+        reason,
+      });
+      status.hidden = false;
+    }
+  },
+
+  showStatus(panelview, l10nId) {
+    const doc = panelview.ownerDocument;
+    const status = doc.getElementById("PanelUI-proxySwitcher-status");
+    doc.l10n.setAttributes(status, l10nId);
+    status.hidden = false;
+  },
+});
 
 CustomizableWidgets.push({
   id: "firefox-view-button",

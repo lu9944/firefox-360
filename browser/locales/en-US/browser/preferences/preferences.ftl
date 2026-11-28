@@ -891,6 +891,11 @@ network-proxy-connection-settings2 =
     .description = Changing these settings may cause connections issues
     .accesskey = p
 
+proxy-switcher-manage-settings-button =
+    .label = Proxy server list…
+    .description = Save proxy servers and switch between them from the toolbar
+    .accesskey = l
+
 ## Home Section
 
 home-section =

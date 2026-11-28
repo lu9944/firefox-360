@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<?csp default-src chrome:; style-src chrome: 'unsafe-inline'; ?>
+
+<window
+  type="child"
+  xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+  xmlns:html="http://www.w3.org/1999/xhtml"
+  data-l10n-id="proxy-switcher-dialog-title"
+  data-l10n-attrs="title, style"
+  persist="width height"
+>
+  <dialog id="ProxySwitcherDialog" buttons="accept,cancel">
+    <linkset>
+      <html:link rel="stylesheet" href="chrome://global/skin/global.css" />
+      <html:link
+        rel="stylesheet"
+        href="chrome://browser/skin/preferences/preferences.css"
+      />
+      <html:link
+        rel="stylesheet"
+        href="chrome://browser/content/preferences/dialogs/proxySwitcher.css"
+      />
+
+      <html:link
+        rel="localization"
+        href="browser/preferences/proxySwitcher.ftl"
+      />
+      <html:link rel="localization" href="branding/brand.ftl" />
+    </linkset>
+
+    <script src="chrome://browser/content/preferences/dialogs/proxySwitcher.js" />
+
+    <vbox class="contentPane">
+      <description data-l10n-id="proxy-switcher-dialog-description" />
+
+      <richlistbox id="proxyPresets" flex="1" />
+
+      <hbox class="proxy-switcher-list-buttons">
+        <button id="addPreset" data-l10n-id="proxy-switcher-add" />
+        <button id="removePreset" data-l10n-id="proxy-switcher-remove" />
+      </hbox>
+
+      <groupbox>
+        <label
+          ><html:h2
+            class="heading-medium"
+            data-l10n-id="proxy-switcher-editor-title"
+        /></label>
+
+        <html:div class="proxy-switcher-editor-grid">
+          <html:label data-l10n-id="proxy-switcher-name" for="presetName" />
+          <html:input
+            id="presetName"
+            type="text"
+            data-l10n-id="proxy-switcher-name-placeholder"
+            data-l10n-attrs="placeholder"
+          />
+
+          <html:label
+            data-l10n-id="proxy-switcher-address"
+            for="presetAddress"
+          />
+          <html:input
+            id="presetAddress"
+            type="text"
+            data-l10n-id="proxy-switcher-address-placeholder"
+            data-l10n-attrs="placeholder"
+          />
+
+          <html:label
+            data-l10n-id="proxy-switcher-protocol"
+            for="presetProtocol"
+          />
+          <html:select id="presetProtocol">
+            <html:option
+              value="auto"
+              data-l10n-id="proxy-switcher-protocol-auto"
+            />
+            <html:option
+              value="http"
+              data-l10n-id="proxy-switcher-protocol-http"
+            />
+            <html:option
+              value="socks5"
+              data-l10n-id="proxy-switcher-protocol-socks5"
+            />
+          </html:select>
+        </html:div>
+
+        <button id="savePreset" data-l10n-id="proxy-switcher-save-preset" />
+      </groupbox>
+
+      <groupbox>
+        <label
+          ><html:h2
+            class="heading-medium"
+            data-l10n-id="proxy-switcher-bypass-title"
+        /></label>
+        <description data-l10n-id="proxy-switcher-bypass-description" />
+        <html:label data-l10n-id="proxy-switcher-bypass" for="bypassRules" />
+        <html:textarea
+          id="bypassRules"
+          rows="3"
+          data-l10n-id="proxy-switcher-bypass-placeholder"
+          data-l10n-attrs="placeholder"
+        />
+        <checkbox
+          id="bypassLocalNames"
+          data-l10n-id="proxy-switcher-bypass-local"
+        />
+      </groupbox>
+
+      <description
+        id="proxySwitcherError"
+        class="proxy-switcher-error"
+        hidden="true"
+      />
+    </vbox>
+  </dialog>
+</window>

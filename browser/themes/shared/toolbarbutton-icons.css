@@ -440,6 +440,10 @@ toolbar .toolbarbutton-1 {
   list-style-image: url("chrome://browser/skin/forget.svg");
 }
 
+#proxy-switcher-button {
+  list-style-image: url("chrome://browser/skin/proxy-switcher.svg");
+}
+
 #panic-button[open] {
   fill: var(--icon-color-critical);
 }

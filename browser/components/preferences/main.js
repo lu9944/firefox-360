@@ -136,6 +136,11 @@ Preferences.addSetting({
   },
 });
 
+Preferences.addSetting({
+  id: "proxySwitcherManage",
+  onUserClick: () => gMainPane.showProxySwitcher(),
+});
+
 // AI Control pref settings
 Preferences.addSetting({
   id: "aiControlDefault",
@@ -1078,6 +1083,15 @@ var gMainPane = {
   showConnections() {
     gSubDialog.open(
       "chrome://browser/content/preferences/dialogs/connection.xhtml"
+    );
+  },
+
+  /**
+   * Displays a dialog in which saved proxy presets may be edited.
+   */
+  showProxySwitcher() {
+    gSubDialog.open(
+      "chrome://browser/content/preferences/dialogs/proxySwitcher.xhtml"
     );
   },
 
