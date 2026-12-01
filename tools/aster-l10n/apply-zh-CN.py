@@ -29,7 +29,8 @@ def main():
     )
     args = parser.parse_args()
 
-    locale_dir = args.l10n_base / "zh-CN" / "browser" / "browser"
+    locale_root = args.l10n_base / "zh-CN" / "browser"
+    locale_dir = locale_root / "browser"
     if not locale_dir.is_dir():
         raise SystemExit(
             f"zh-CN locale not found at {locale_dir}; "
@@ -40,7 +41,7 @@ def main():
         if source.name == "preferences.proxy-switcher.ftl":
             continue
         relative = source.relative_to(OVERLAY_DIR)
-        destination = locale_dir / relative
+        destination = locale_root / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
         print(f"copied {relative}")
